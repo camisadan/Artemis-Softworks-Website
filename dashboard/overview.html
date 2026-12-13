@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <script>
+    // Stands in for the server's auth check: no login cookie, no dashboard.
+    if (!/(^|;\s*)asb_auth=[^;]+/.test(document.cookie)) location.replace("../403.html");
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artemis Softworks</title>
+  <link rel="shortcut icon" href="../static/branding/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="../static/css/fonts.css">
+  <link rel="stylesheet" href="../static/css/global.css">
+  <link rel="stylesheet" href="../static/css/bootstrap.css">
+  <link rel="stylesheet" href="../static/css/bootstrap.theme.css">
+
+  <script src="../static/js/mock-backend.js"></script>
+
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+  <nav class="navbar navbar-expand-lg bg-body-tertiary rounded-5 bg-dark m-3 fixed-top p-1 shadow">
+    <div class="container-fluid d-flex justify-content-between align-items-center">
+      <a class="navbar-brand d-flex align-items-center" href="../">
+        <img src="../static/branding/ASW-Main-Zoomed-White.png" alt="Artemis Softworks" style="height: 2.5rem;">
+      </a>
+      <a class="btn btn-outline-light shadow-sm" href="https://discord.gg/2H5AtbK2DV" target="_blank">
+        Join our Discord
+      </a>
+    </div>
+  </nav>
+
+  <div class="container bg-dark-subtle shadow" style="margin-top: 7rem;">
+    <div class="container-fluid">
+      <div class="row p-5">
+        <div class="col-md-2">
+          <img alt="User's Gravatar" src="../static/branding/demo-avatar.svg" width="200" height="200" class="rounded-circle shadow" />
+        </div>
+        <div class="col-md-10 p-5">
+          <h3 class="display-4 advercase text-shadow">
+            Welcome to ASB, <span class="advercase" user-info="title"></span> <span class="advercase" user-info="lastname"></span>.
+          </h3>
+          <p class="ps-2"><span id="compliment_string"></span> <span id="time_string"></span>.</p>
+        </div>
+      </div>
+      <p id="hosttext" class="ms-3" style="font-size: 75%;"> Loading Connection Info... </p>
+
+      <div class="container">
+        <h3 class="advercase fst-italic">Available Services:</h3>
+        <div class="container-fluid bg-dark-subtle px-0" style="width:100%; max-width:100% !important;">
+          <div class="card">yo</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  
+  <footer class="footer bg-dark-subtle p-3 py-2 d-flex justify-content-between align-items-center">
+    <p id="randomquote" class="mb-0"></p>
+    <a href="../auth/login/"  id="asbbutton" class="btn btn-sm btn-dark ms-auto">A.S.B Secure Access</a>
+    <script>
+      const asb_button = document.getElementById("asbbutton");
+      if (document.cookie.match(/^(.*;)?\s*asb_auth\s*=\s*[^;]+(.*)?$/)) { // regexslop aahahah great heavens i hate cookies
+        asb_button.href = "../dashboard/overview"
+        asb_button.innerText = `${asb_button.innerText} [Logged In]`
+      }
+    </script>
+  </footer>
+
+</body>
+<script async src="../static/js/bootstrap.bundle.min.js"></script>
+<script async src="../static/js/sweetalert.min.js"></script>
+<script defer src="../static/js/randomquote.js"></script>
+<script async src="../static/js/populate_userinfo.js"></script>
+<script>
+  const hosttext = document.getElementById('hosttext');
+  const secure = window.location.protocol === 'https:' ? 'securely. Have a nice day!' : 'insecurely. Exercise Caution.'; // Yes, it actually checks if the page is secure.
+  hosttext.innerHTML = `Currently accessing the Artemis Softworks Backend via ${window.location.host} ${secure}`;
+</script>
+<script>
+  const tstring = document.getElementById('time_string')
+  const compliment = document.getElementById('compliment_string')
+  const hour = new Date().getHours()
+  let timeLabel = ''
+
+  if (hour >= 5 && hour < 12) timeLabel = 'morning'
+  else if (hour >= 12 && hour < 17) timeLabel = 'afternoon'
+  else if (hour >= 17 && hour < 21) timeLabel = 'evening'
+  else timeLabel = 'evening'
+
+  tstring.textContent = timeLabel
+
+  const compliments = ['Nice day, I hope? Good', 'Good', 'I hope you are enjoying your', 'Wishing you a great']
+  const randomIndex = Math.floor(Math.random() * compliments.length)
+  compliment.textContent = compliments[randomIndex]
+</script>
+
+
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artemis Softworks</title>
+  <link rel="shortcut icon" href="../../static/branding/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="../../static/css/fonts.css">
+  <link rel="stylesheet" href="../../static/css/global.css">
+  <link rel="stylesheet" href="../../static/css/bootstrap.css">
+  <link rel="stylesheet" href="../../static/css/bootstrap.theme.css">
+
+  <script src="../../static/js/mock-backend.js"></script>
+
+</head>
+
+<body class="py-2">
+
+<nav class="navbar navbar-expand-lg bg-body-tertiary rounded-5 bg-dark m-3 fixed-top p-1 shadow">
+  <div class="container-fluid d-flex justify-content-between align-items-center">
+    <a class="navbar-brand d-flex align-items-center" href="../../">
+      <img src="../../static/branding/ASW-Main-Zoomed-White.png" alt="Artemis Softworks" style="height: 2.5rem;">
+    </a>
+    <a class="btn btn-outline-light shadow-sm" href="https://discord.gg/2H5AtbK2DV" target="_blank">
+      Join our Discord
+    </a>
+  </div>
+</nav>
+
+
+  <div class="container" style="height: 50rem;padding-top: 10rem;">
+    <div class="container p-0 bg-dark-subtle justify-items-center text-center">
+
+      <span class="clearance-tape mb-4" style="height: 2rem;"></span>
+
+
+      <h1 class="display-1 fw-bold"><b class="advercase fst-italic">Authenticate</b></h1>
+      <p id="hosttext"> Loading Connection Info... </p>
+
+
+
+
+      <div class="d-flex justify-content-center align-items-center" style="min-height:20rem;">
+        <form id="LoginForm" class="w-50 mx-auto text-start">
+          <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input type="text" class="form-control" id="username" name="username" aria-describedby="username">
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" class="form-control" id="password" name="password">
+          </div>
+          <div class="d-grid">
+            <button type="submit" class="btn btn-dark">Check Credentials</button>
+          </div>
+        </form>
+      </div>
+
+
+      <div id="LoginMessage" class="align-items-center d-flex justify-content-center">
+
+        <div class="alert alert-primary">Awaiting user action...</div>
+
+      </div>
+
+
+
+      <span class="clearance-tape mt-4" style="height: 2rem;">
+
+
+
+      </span>
+
+    </div>
+  </div>
+
+  <footer class="footer bg-dark-subtle p-3 py-2 d-flex justify-content-between align-items-center mt-5">
+    <p id="randomquote" class="mb-0"></p>
+  </footer>
+
+</body>
+<script src="../../static/js/bootstrap.bundle.min.js"></script>
+<script src="../../static/js/sweetalert.min.js"></script>
+<script src="../../static/js/randomquote.js"></script>
+
+
+<script>
+  const hosttext = document.getElementById('hosttext');
+  const secure = window.location.protocol === 'https:' ? 'securely' : 'insecurely'; // Yes, it actually checks if the page is secure.
+  hosttext.innerHTML = `Accessing ASB-BACKEND @ ${window.location.host} ${secure}.`;
+</script>
+
+<script>
+
+  document.getElementById('LoginForm').addEventListener('submit', async e => {
+    console.log("[ASB ECMASCRIPT FRONTEND] Authentication form submitted.")
+    e.preventDefault()
+    const form = e.target
+    const formData = new FormData(form)
+    const data = Object.fromEntries(formData.entries())
+    try {
+      const res = await fetch('/auth/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      })
+      console.log("[ASB ECMASCRIPT FRONTEND] Sending API request...")
+      const result = await res.json()
+      if (result) {
+        console.log(`[ASB ECMASCRIPT FRONTEND] Response recieved: ${result}`)
+      }
+      if (result && result.success === true) {
+        document.getElementById('LoginMessage').innerHTML =
+          `<div class="alert alert-success px-5">Logged in successfully!</div>`
+        console.log(`[ASB ECMASCRIPT FRONTEND] Recieved success response. Setting cookie.`)
+        document.cookie = `asb_auth=${result.token}; max-age=3600; path=/; SameSite=Lax`;
+        Swal.fire({
+          title: "Credentials Accepted.",
+          text: result.response,
+          icon: "success",
+          showCancelButton: true,
+          confirmButtonText: "Dashboard",
+          cancelButtonText: "Close",
+          customClass: {
+            popup: 'swal2-bootstrap-5 bg-dark rounded-2 p-0 pb-4 shadow',
+            confirmButton: 'btn btn-secondary mx-2',
+            cancelButton: 'btn btn-dark mx-2'
+          },
+          buttonsStyling: false
+        }).then((result) => {
+          if (result.isConfirmed) {
+            window.location.href = "../../dashboard/overview";
+          }
+        });
+
+
+      } else {
+        document.getElementById('LoginMessage').innerHTML =
+          `<div class="alert alert-danger px-5">Server Response: ${result.error || 'Login Failed'}</div>`
+
+
+        Swal.fire({
+          title: "Login Failed.",
+          text: `Server Response: ${result.response || 'Login Failed'}`,
+          icon: "error",
+          showCancelButton: true,
+          cancelButtonText: "Close",
+          customClass: {
+            popup: 'swal2-bootstrap-5 bg-dark rounded-2 p-0 pb-4 shadow',
+            confirmButton: 'btn btn-secondary mx-2',
+            cancelButton: 'btn btn-dark mx-2'
+          },
+          buttonsStyling: false
+        })
+
+
+
+
+      }
+    } catch (err) {
+      console.log(`[ASB ECMASCRIPT FRONTEND] Error recieved recieved: ${err}`)
+      document.getElementById('LoginMessage').innerHTML =
+        `<div class="alert alert-danger px-5">An error has occurred. Please retry, or check the WebConsole.</div>`
+    }
+  })
+</script>
+
+</html>

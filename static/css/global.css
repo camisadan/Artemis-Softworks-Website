@@ -1,0 +1,107 @@
+.LiquidGlass {
+  position: relative;
+  display: inline-block;
+  padding: 1rem 2rem;
+  font-weight: 600;
+  border-radius: 1rem;
+  overflow: hidden;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2), 0 0 20px rgba(255, 255, 255, 0.1);
+  transition: all 0.4s ease;
+}
+
+.LiquidGlass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+}
+
+.LiquidGlass span {
+  position: relative;
+  z-index: 1;
+}
+
+* {
+  font-family: "MapleMono", sans-serif;
+}
+
+.text-shadow {
+text-shadow: 3px 5px 2px #353535;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+
+  width: 100%;
+  height: 100vh;
+
+  background: #333;
+  background-image: linear-gradient(
+      rgba(32, 32, 32, 0.7) 0.1em,
+      transparent 0.1em
+    ),
+    linear-gradient(90deg, rgba(32, 32, 32, 0.7) 0.1em, transparent 0.1em);
+  background-size: 3em 3em;
+}
+
+.clearance-tape {
+  --tapeColor: #e0bb57;
+
+  position: relative;
+  overflow: hidden;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--tapeColor) 0 25px,
+    color-mix(in srgb, var(--tapeColor) 25%, #1a1a1a) 25px 50px
+  );
+  background-size: 200% 200%;
+  animation: tapeScroll 8s linear infinite;
+  color: color-mix(in srgb, var(--tapeColor) 40%, #d0d0d0);
+  font-weight: 900;
+  text-transform: uppercase;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 2px;
+  text-shadow: 0 0 5px color-mix(in srgb, var(--tapeColor) 80%, #ffffff),
+    0 0 10px color-mix(in srgb, var(--tapeColor) 60%, #ffffff);
+  border: 2px solid color-mix(in srgb, var(--tapeColor) 60%, #000);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--tapeColor) 50%, #000),
+    inset 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+.clearance-tape::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.15) 40%,
+    transparent 80%
+  );
+  animation: tapeShine 5s infinite linear;
+  pointer-events: none;
+}
+
+@keyframes tapeScroll {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 100% 100%;
+  }
+}
+
+@keyframes tapeShine {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}

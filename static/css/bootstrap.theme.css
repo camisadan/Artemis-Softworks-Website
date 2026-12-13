@@ -1,0 +1,176 @@
+/* Deep Black Bootstrap Dark Theme Override
+   Use after Bootstrap (Bootstrap 5.3+)
+   Supports: data-bs-theme="dark", .theme-dark, .dark-mode
+*/
+
+[data-bs-theme="dark"],
+.theme-dark,
+.dark-mode {
+  /* Core palette */
+  --bs-body-bg: #161616;
+  --bs-body-color: #c9d1d9;
+
+  --bs-primary: #58a6ff;
+  --bs-secondary: #8b949e;
+  --bs-success: #3fb950;
+  --bs-info: #39c5cf;
+  --bs-warning: #e3b341;
+  --bs-danger: #ff7b72;
+
+  --bs-light: #f6f8fa;
+  --bs-dark: #1b1b1b;
+  --bs-dark-subtle: #1a1a1a;
+  --bs-dark-subtle-rgb: 17,17,17;
+
+  --bs-muted: #8b949e;
+
+  /* Surfaces & borders */
+  --bs-border-color: #1a1a1a;
+  --bs-card-bg: #0c0c0c;
+  --bs-dropdown-bg: #0c0c0c;
+
+  /* Links */
+  --bs-link-color: var(--bs-primary);
+  --bs-link-hover-color: #1f6feb;
+
+  /* RGB helpers */
+  --bs-body-bg-rgb: 5,5,5;
+  --bs-card-bg-rgb: 12,12,12;
+}
+
+/* Base styling */
+[data-bs-theme="dark"] body,
+.theme-dark body,
+.dark-mode body {
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+}
+
+/* Navbar */
+[data-bs-theme="dark"] .navbar,
+.theme-dark .navbar,
+.dark-mode .navbar {
+  background-color: rgba(10,10,10,0.95);
+  color: var(--bs-body-color);
+  border-bottom: 1px solid var(--bs-border-color);
+}
+[data-bs-theme="dark"] .navbar .navbar-brand,
+[data-bs-theme="dark"] .navbar .nav-link,
+.theme-dark .navbar .navbar-brand,
+.theme-dark .navbar .nav-link {
+  color: var(--bs-body-color);
+}
+[data-bs-theme="dark"] .navbar .nav-link:hover,
+.theme-dark .navbar .nav-link:hover {
+  color: var(--bs-link-hover-color);
+}
+
+/* Utility backgrounds */
+[data-bs-theme="dark"] .bg-dark,
+.theme-dark .bg-dark {
+  background-color: var(--bs-dark) !important;
+  color: var(--bs-body-color) !important;
+}
+[data-bs-theme="dark"] .bg-dark-subtle,
+.theme-dark .bg-dark-subtle {
+  background-color: var(--bs-dark-subtle) !important;
+  color: var(--bs-body-color) !important;
+}
+[data-bs-theme="dark"] .bg-dark-subtle-50,
+.theme-dark .bg-dark-subtle-50 {
+  background-color: rgba(var(--bs-dark-subtle-rgb), 0.5) !important;
+  color: var(--bs-body-color) !important;
+}
+[data-bs-theme="dark"] .bg-dark-subtle-16,
+.theme-dark .bg-dark-subtle-16 {
+  background-color: rgba(var(--bs-dark-subtle-rgb), 0.16) !important;
+  color: var(--bs-body-color) !important;
+}
+
+/* Text & border subtle variants */
+[data-bs-theme="dark"] .text-dark-subtle,
+.theme-dark .text-dark-subtle {
+  color: var(--bs-dark-subtle) !important;
+}
+[data-bs-theme="dark"] .border-dark-subtle,
+.theme-dark .border-dark-subtle {
+  border-color: var(--bs-dark-subtle) !important;
+}
+
+/* Cards, dropdowns, modals, toasts */
+[data-bs-theme="dark"] .card,
+[data-bs-theme="dark"] .dropdown-menu,
+[data-bs-theme="dark"] .modal-content,
+.theme-dark .card,
+.theme-dark .dropdown-menu,
+.theme-dark .modal-content {
+  background-color: var(--bs-card-bg);
+  color: var(--bs-body-color);
+  border: 1px solid var(--bs-border-color);
+}
+
+/* Buttons */
+[data-bs-theme="dark"] .btn-primary,
+.theme-dark .btn-primary {
+  background-color: var(--bs-primary);
+  border-color: transparent;
+  color: #050505;
+}
+[data-bs-theme="dark"] .btn-outline-light,
+.theme-dark .btn-outline-light {
+  color: var(--bs-light);
+  border-color: rgba(255,255,255,0.08);
+}
+
+/* Forms */
+[data-bs-theme="dark"] .form-control,
+.theme-dark .form-control,
+[data-bs-theme="dark"] .form-select,
+.theme-dark .form-select {
+  background-color: rgba(255,255,255,0.03);
+  color: var(--bs-body-color);
+  border: 1px solid var(--bs-border-color);
+  box-shadow: none;
+}
+
+/* Links */
+[data-bs-theme="dark"] a,
+.theme-dark a {
+  color: var(--bs-link-color);
+}
+[data-bs-theme="dark"] a:hover,
+.theme-dark a:hover {
+  color: var(--bs-link-hover-color);
+}
+
+/* Tables */
+[data-bs-theme="dark"] .table,
+.theme-dark .table {
+  color: var(--bs-body-color);
+  border-color: var(--bs-border-color);
+}
+[data-bs-theme="dark"] .table thead th,
+.theme-dark .table thead th {
+  color: var(--bs-muted);
+  border-bottom-color: var(--bs-border-color);
+}
+
+/* Scrollbar (WebKit) */
+[data-bs-theme="dark"] ::-webkit-scrollbar,
+.theme-dark ::-webkit-scrollbar {
+  height: 12px;
+  width: 12px;
+}
+[data-bs-theme="dark"] ::-webkit-scrollbar-thumb,
+.theme-dark ::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.08);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Muted text */
+[data-bs-theme="dark"] .text-muted,
+.theme-dark .text-muted {
+  color: var(--bs-muted) !important;
+}
